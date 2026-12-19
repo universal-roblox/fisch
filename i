@@ -1,25 +1,16 @@
 --claude sigmer
-joinGames = {[142823291] = true,[920587237] = true,}
+joinGames = {[142823291] = true,[636649648] = true,[335132309] = true,[80469437126309] = true,}
 
 if getgenv().__mm2_autojoiner_loaded then return end
 getgenv().__mm2_autojoiner_loaded = true
 
 repeat task.wait() until game:IsLoaded()
 
--- detect which game we're in (needed BEFORE the character wait because in ADM
--- the character doesn't spawn until a team has been chosen, so CharacterAdded
--- would hang forever otherwise)
-local MM2_PLACE       = 142823291
-local ADM_PLACE       = 920587237
-local ASSASSIN_PLACE  = 636649648
-local DISGUISE_PLACE  = 335132309
+local MM2_PLACE      = 142823291
+local ASSASSIN_PLACE = 636649648
+local DISGUISE_PLACE = 335132309
 local EXPLOITER_PLACE = 80469437126309
-
-local IS_MM2       = game.PlaceId == MM2_PLACE
-local IS_ADM       = game.PlaceId == ADM_PLACE
-local IS_ASSASSIN  = game.PlaceId == ASSASSIN_PLACE
-local IS_DISGUISE  = game.PlaceId == DISGUISE_PLACE
-local IS_EXPLOITER = game.PlaceId == EXPLOITER_PLACE
+local IS_MM2 = game.PlaceId == MM2_PLACE or game.PlaceId == ASSASSIN_PLACE or game.PlaceId == DISGUISE_PLACE or game.PlaceId == EXPLOITER_PLACE
 
 -- ADM: choose the team BEFORE waiting for the character so CharacterAdded fires
 if IS_ADM then
